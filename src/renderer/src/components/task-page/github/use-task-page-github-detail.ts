@@ -201,7 +201,8 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
           openGitHubInitialTab: initialTab
         },
         {
-          recordTasksInteraction: false
+          recordTasksInteraction: false,
+          inPage: true
         }
       )
     },
@@ -230,7 +231,8 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
           )
         },
         {
-          recordTasksInteraction: false
+          recordTasksInteraction: false,
+          inPage: true
         }
       )
     },

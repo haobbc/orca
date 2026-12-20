@@ -1,5 +1,4 @@
 import { useAppStore } from '@/store/index'
-import { armTaskPageOpenWake } from '@/lib/work-items/task-page-open-wake'
 import type { WorktreeNavHistoryViewEntry } from '@/store/slices/ui/workspace-navigation-history'
 
 // Replay via setActiveView: open*Page would mutate previousViewBefore* or duplicate history (navigateToIndex).
@@ -23,7 +22,8 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
   }
   if (entry === 'tasks' || entry.kind === 'task-detail') {
     // Back/Forward is the user's entry into Tasks (E9).
-    armTaskPageOpenWake(entry === 'tasks' ? 'any' : entry.source)
+    const state = useAppStore.getState()
+    state.recordTaskOpenAct(entry === 'tasks' ? state.taskPageData.taskSource : entry.source)
   }
   if (entry === 'tasks') {
     useAppStore.setState((state) => ({
