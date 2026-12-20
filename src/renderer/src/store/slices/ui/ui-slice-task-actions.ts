@@ -1,3 +1,4 @@
+import { armTaskPageOpenWake, disarmTaskPageOpenWake } from '@/lib/work-items/task-page-open-wake'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
@@ -137,6 +138,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
         data.taskSource ?? state.settings?.defaultTaskSource,
         visibleTaskProviders
       )
+      armTaskPageOpenWake(resolvedSource)
       const resolvedMode = state.taskResumeState?.githubMode ?? 'items'
       if (resolvedSource === 'github' && resolvedMode === 'items') {
         const eligibleRepos = getTaskEligibleRepos(state.repos)
@@ -205,6 +207,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     setGithubTaskDrawerWorkItem: (item) => set({ githubTaskDrawerWorkItem: item }),
     closeTaskPage: () =>
       set((state) => {
+        disarmTaskPageOpenWake()
         // Leaving Tasks must rewind its parked history entry or Back/Forward does nothing; retain index zero if alone.
         const currentEntry = state.worktreeNavHistory[state.worktreeNavHistoryIndex]
         let nextHistoryIndex = state.worktreeNavHistoryIndex
